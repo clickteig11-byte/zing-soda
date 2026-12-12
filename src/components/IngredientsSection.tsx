@@ -8,7 +8,7 @@ export const IngredientsSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-[var(--theme-cream)] border-b-[3px] border-[#111111] transition-colors duration-300"
+      className="bg-[var(--theme-primary)] border-b-[3px] border-[#111111] transition-colors duration-300"
     >
       {/* Bold Horizontal Marquee Ticker */}
       <div className="bg-[#111111] text-[var(--theme-accent)] py-4 overflow-hidden border-b-[3px] border-[#111111] transition-colors duration-300">
@@ -22,15 +22,18 @@ export const IngredientsSection: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
           <div className="lg:col-span-6">
-            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111]">
+            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111] hero-headline-shadow">
               REAL FRUIT. WILD HERBS. ZERO SHORTCUTS.
             </h2>
-            <p className="mt-4 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-[48ch]">
+            <p
+              style={{ color: 'var(--theme-on-primary)' }}
+              className="mt-4 text-base sm:text-lg font-bold max-w-[48ch] transition-colors duration-300"
+            >
               Every can starts with cold-pressed orchard juice and fresh botanical infusions — steeped at dawn and carbonated crisp so the aroma jumps out when you pop the tab.
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="rounded-[28px] overflow-hidden ink-border ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
+            <div className="rounded-xl overflow-hidden border-[3px] border-[#111111] ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
               <img
                 src="/assets/botanical-ingredients.jpg"
                 alt="Fresh sliced Japanese yuzu, ruby blood oranges, ripe peaches, mint, and rosemary on cream limestone"
@@ -45,17 +48,17 @@ export const IngredientsSection: React.FC = () => {
           {INGREDIENT_PILLARS.map((item) => (
             <article
               key={item.title}
-              className="bg-[var(--theme-cream)] rounded-[24px] ink-border ink-shadow-md p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
+              className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
                     style={getBadgeStyle(item.badgeRole)}
-                    className="text-xs font-extrabold px-3 py-1 rounded-full border-2 border-[#111111] tracking-wider tabular-nums transition-colors duration-300"
+                    className="text-xs font-extrabold px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tracking-wider tabular-nums transition-colors duration-300"
                   >
                     {item.badge}
                   </span>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111]/75">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111]/80">
                     {item.origin}
                   </span>
                 </div>

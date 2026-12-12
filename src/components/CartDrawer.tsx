@@ -91,7 +91,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 onClose();
               }}
               aria-label="Close bag"
-              className="w-10 h-10 rounded-full bg-[var(--theme-accent)] text-[#111111] border-2 border-[#111111] flex items-center justify-center hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] transition-colors duration-150"
+              className="w-10 h-10 rounded-lg bg-[var(--theme-accent)] text-[#111111] border-[2.5px] border-[#111111] ink-shadow-sm flex items-center justify-center hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] transition-colors duration-150"
             >
               <X className="w-5 h-5 stroke-[2.5]" />
             </button>
@@ -100,14 +100,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {/* Free Cold Shipping Bar */}
           <div
             style={{ backgroundColor: 'var(--theme-accent-soft)' }}
-            className="mt-4 rounded-2xl border-2 border-[#111111] p-3.5 transition-colors duration-300"
+            className="mt-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-sm p-3.5 transition-colors duration-300"
           >
             <div className="text-xs font-extrabold uppercase tracking-wide text-[#111111] mb-2 tabular-nums">
               {shippingRemaining === 0
                 ? 'Unlocked: Free Insulated Cold-Pack Shipping!'
                 : `Add $${shippingRemaining.toFixed(2)} more for Free Cold-Pack Shipping`}
             </div>
-            <div className="w-full h-2.5 rounded-full bg-[var(--theme-cream)] border-2 border-[#111111] overflow-hidden transition-colors duration-300">
+            <div className="w-full h-3 rounded-none bg-[var(--theme-cream)] border-[2px] border-[#111111] overflow-hidden transition-colors duration-300">
               <div
                 className="h-full bg-[var(--theme-primary)] transition-[width,background-color] duration-300"
                 style={{ width: `${Math.min(100, (total / freeShippingThreshold) * 100)}%` }}
@@ -116,7 +116,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
 
           {checkedOut ? (
-            <div className="mt-8 bg-[var(--theme-accent)] rounded-[24px] ink-border ink-shadow-md p-6 text-center transition-colors duration-300">
+            <div className="mt-8 bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 text-center transition-colors duration-300">
               <CheckCircle2 className="w-12 h-12 mx-auto text-[#111111] stroke-[2.2]" />
               <h3 className="mt-3 font-display-anton text-3xl uppercase text-[#111111]">
                 CRATE RESERVED!
@@ -130,7 +130,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   setCheckedOut(false);
                   onClose();
                 }}
-                className="mt-5 bg-[#111111] text-[var(--theme-cream)] font-extrabold text-sm px-6 py-3 rounded-full hover:opacity-90 transition-opacity duration-150"
+                className="mt-5 bg-[#111111] text-[var(--theme-cream)] font-extrabold text-sm px-6 py-3 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:opacity-90 transition-opacity duration-150"
               >
                 KEEP BROWSING
               </button>
@@ -148,10 +148,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {items.map((item) => (
                 <li
                   key={item.id}
-                  className="bg-[var(--theme-cream)] rounded-2xl ink-border ink-shadow-sm p-4 flex items-center gap-4 transition-colors duration-300"
+                  className="bg-[var(--theme-cream)] rounded-xl border-[2.5px] border-[#111111] ink-shadow-md p-4 flex items-center gap-4 transition-colors duration-300"
                 >
                   <div
-                    className="w-16 h-16 rounded-xl border-2 border-[#111111] shrink-0 flex items-center justify-center p-1"
+                    className="w-16 h-16 rounded-lg border-[2.5px] border-[#111111] shrink-0 flex items-center justify-center p-1"
                     style={{ backgroundColor: item.accentHex }}
                   >
                     <img
@@ -168,7 +168,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       {item.subtitle}
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-1.5 border-2 border-[#111111] rounded-full px-2 py-0.5 bg-[var(--theme-cream)] transition-colors duration-300">
+                      <div className="inline-flex items-center gap-1.5 border-[2px] border-[#111111] rounded-none px-2 py-0.5 bg-[var(--theme-cream)] transition-colors duration-300">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.id, -1)}
@@ -218,11 +218,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 value={promo}
                 onChange={(e) => setPromo(e.target.value)}
                 placeholder="Promo code (try ZING10)"
-                className="flex-1 bg-[var(--theme-cream)] border-2 border-[#111111] rounded-full px-4 py-2 text-xs font-bold text-[#111111] placeholder:text-[#111111]/65 focus:outline-none"
+                className="flex-1 bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-4 py-2 text-xs font-bold text-[#111111] placeholder:text-[#111111]/65 focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-[var(--theme-accent)] border-2 border-[#111111] rounded-full px-4 py-2 text-xs font-extrabold text-[#111111] hover:bg-[#111111] hover:text-[var(--theme-cream)] transition-colors duration-150"
+                className="bg-[var(--theme-accent)] border-[2.5px] border-[#111111] ink-shadow-sm rounded-none px-4 py-2 text-xs font-extrabold text-[#111111] hover:bg-[#111111] hover:text-[var(--theme-cream)] transition-colors duration-150"
               >
                 APPLY
               </button>
@@ -243,7 +243,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full bg-[var(--theme-primary)] hover:bg-[#111111] text-[var(--theme-on-primary)] hover:text-[var(--theme-cream)] font-extrabold text-base py-4 rounded-full ink-border ink-shadow-md transition-colors duration-150"
+              className="w-full bg-[var(--theme-primary)] hover:bg-[#111111] text-[var(--theme-on-primary)] hover:text-[var(--theme-cream)] font-extrabold text-base py-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150"
             >
               CHECKOUT CRATE →
             </button>

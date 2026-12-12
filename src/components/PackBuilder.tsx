@@ -47,7 +47,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
               Three sharp citrus blends pressed whole with botanical herbs. Click any flavor card to preview its world, or mix a custom 12-pack below.
             </p>
           </div>
-          <div className="text-sm font-extrabold uppercase tracking-wider text-[#111111] tabular-nums">
+          <div className="bg-[var(--theme-accent)] border-[2.5px] border-[#111111] ink-shadow-md rounded-none px-4 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#111111] tabular-nums self-start md:self-auto transition-colors duration-300">
             12-PACK BUNDLE • $34 (SAVE $5)
           </div>
         </div>
@@ -61,12 +61,12 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                 key={flavor.id}
                 onClick={() => onSelectFlavor(flavor.id)}
                 style={{ backgroundColor: flavor.cardBgHex }}
-                className={`rounded-[28px] ink-border p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-y-1 ${
+                className={`rounded-xl border-[3px] border-[#111111] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-y-1 ${
                   isActive ? 'ink-shadow-lg -translate-y-1' : 'ink-shadow-md'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -77,7 +77,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       style={{
                         backgroundColor: isActive ? flavor.accentHex : 'var(--theme-cream)',
                       }}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[#111111] text-[#111111] transition-[background-color,transform] duration-150 hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md text-[#111111] transition-[background-color,transform] duration-150 hover:-translate-y-0.5"
                     >
                       {isActive && <Sparkles className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />}
                       <span>{isActive ? `${flavor.pillLabel} ACTIVE` : flavor.pillLabel}</span>
@@ -85,7 +85,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
 
                     <span
                       style={{ backgroundColor: flavor.accentHex }}
-                      className="shrink-0 font-extrabold text-xs px-3 py-1 rounded-full border-2 border-[#111111] text-[#111111] tabular-nums"
+                      className="shrink-0 font-extrabold text-xs px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md text-[#111111] tabular-nums"
                     >
                       {flavor.calories} CAL
                     </span>
@@ -100,7 +100,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
 
                   <div className="my-6 h-56 sm:h-64 flex items-center justify-center relative">
                     <div
-                      className="absolute w-44 h-44 rounded-full border-2 border-dashed border-[#111111]/30"
+                      className="absolute w-44 h-44 rounded-lg border-2 border-dashed border-[#111111]/30 rotate-6"
                       aria-hidden="true"
                     />
                     <img
@@ -115,7 +115,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                     {flavor.description}
                   </p>
 
-                  <div className="mt-4 pt-3 border-t-2 border-[#111111]/20 flex flex-wrap gap-x-4 gap-y-1 text-xs font-extrabold uppercase tracking-wide text-[#111111]/85 tabular-nums">
+                  <div className="mt-4 pt-3 border-t-[2.5px] border-[#111111]/25 flex flex-wrap gap-x-4 gap-y-1 text-xs font-extrabold uppercase tracking-wide text-[#111111]/90 tabular-nums">
                     <span>{flavor.juicePct}</span>
                     <span>•</span>
                     <span>{flavor.sugar}</span>
@@ -131,7 +131,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       onChangeCount(flavor.id, 1);
                     }}
                     disabled={totalCans >= 12}
-                    className="flex-1 bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-60 disabled:hover:bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-full ink-border ink-shadow-sm transition-colors duration-150"
+                    className="flex-1 bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-60 disabled:hover:bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150"
                   >
                     + ADD TO MIXER
                   </button>
@@ -141,7 +141,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       e.stopPropagation();
                       onQuickAddFlavorPack(flavor.id);
                     }}
-                    className="bg-[#111111] hover:bg-[var(--theme-primary)] text-[var(--theme-cream)] hover:text-[var(--theme-on-primary)] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-full border-[2.5px] border-[#111111] transition-colors duration-150 whitespace-nowrap tabular-nums"
+                    className="bg-[#111111] hover:bg-[var(--theme-primary)] text-[var(--theme-cream)] hover:text-[var(--theme-on-primary)] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 whitespace-nowrap tabular-nums"
                   >
                     12-PACK ${flavor.packPrice}
                   </button>
@@ -154,7 +154,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
         {/* Interactive Build Your 12-Pack Crate Studio */}
         <div
           id="pack-builder"
-          className="bg-[var(--theme-accent)] rounded-[32px] ink-border ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
+          className="bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: Visual 12-Slot Soda Crate */}
@@ -163,12 +163,12 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                 <h3 className="font-display-anton text-3xl sm:text-4xl uppercase text-[#111111]">
                   YOUR CUSTOM CRATE
                 </h3>
-                <span className="bg-[var(--theme-cream)] text-[#111111] ink-border px-3.5 py-1 rounded-full font-extrabold text-sm tabular-nums transition-colors duration-300">
+                <span className="bg-[var(--theme-cream)] text-[#111111] border-[2.5px] border-[#111111] ink-shadow-md px-3.5 py-1.5 rounded-none font-extrabold text-sm tabular-nums transition-colors duration-300">
                   {totalCans} / 12 CANS
                 </span>
               </div>
 
-              <div className="bg-[var(--theme-cream)] rounded-[24px] ink-border ink-shadow-sm p-4 sm:p-6 transition-colors duration-300">
+              <div className="bg-[var(--theme-cream)] rounded-lg border-[2.5px] border-[#111111] ink-shadow-md p-4 sm:p-6 transition-colors duration-300">
                 <div className="grid grid-cols-4 gap-3 sm:gap-4">
                   {slots.map((slotFlavor, idx) => {
                     const info = slotFlavor ? FLAVORS.find((f) => f.id === slotFlavor) : null;
@@ -183,9 +183,9 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                             ? `Slot ${idx + 1}: ${info.name}. Click to remove one can.`
                             : `Empty crate slot ${idx + 1}`
                         }
-                        className={`aspect-square rounded-full flex flex-col items-center justify-center p-1.5 transition-[transform,background-color] duration-150 ${
+                        className={`aspect-square rounded-lg flex flex-col items-center justify-center p-1.5 transition-[transform,background-color] duration-150 ${
                           info
-                            ? 'ink-border ink-shadow-sm hover:scale-95 cursor-pointer'
+                            ? 'border-[2.5px] border-[#111111] ink-shadow-sm hover:scale-95 cursor-pointer'
                             : 'border-2 border-dashed border-[#111111]/40 bg-[var(--theme-cream)] cursor-default'
                         }`}
                         style={{
@@ -221,10 +221,10 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
             {/* Right: Presets, Steppers & Add CTA */}
             <div className="lg:col-span-6 flex flex-col gap-5">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#111111]/85 mb-2.5">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#111111] mb-2.5">
                   QUICK MIX PRESETS
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {PACK_PRESETS.map((preset) => {
                     const isPresetActive =
                       counts.yuzu === preset.counts.yuzu &&
@@ -236,7 +236,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                         type="button"
                         aria-pressed={isPresetActive}
                         onClick={() => onApplyPreset(preset.counts, preset.themeFlavor)}
-                        className={`text-xs font-extrabold px-3.5 py-2.5 rounded-full border-2 border-[#111111] transition-colors duration-150 tabular-nums ${
+                        className={`text-xs font-extrabold px-3.5 py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 tabular-nums ${
                           isPresetActive
                             ? 'bg-[#111111] text-[var(--theme-cream)]'
                             : 'bg-[var(--theme-cream)] text-[#111111] hover:bg-[#111111] hover:text-[var(--theme-cream)]'
@@ -253,7 +253,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                 {FLAVORS.map((flavor) => (
                   <div
                     key={flavor.id}
-                    className="bg-[var(--theme-cream)] rounded-2xl ink-border px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-300"
+                    className="bg-[var(--theme-cream)] rounded-lg border-[2.5px] border-[#111111] ink-shadow-md px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-300"
                   >
                     <button
                       type="button"
@@ -261,7 +261,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       className="flex items-center gap-3 min-w-0 text-left focus:outline-none focus-visible:underline"
                     >
                       <span
-                        className="w-5 h-5 rounded-full border-2 border-[#111111] shrink-0"
+                        className="w-5 h-5 rounded-none border-2 border-[#111111] shrink-0"
                         style={{ backgroundColor: flavor.accentHex }}
                       />
                       <div className="truncate">
@@ -280,7 +280,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                         onClick={() => onChangeCount(flavor.id, -1)}
                         disabled={counts[flavor.id] === 0}
                         aria-label={`Remove one ${flavor.name} can`}
-                        className="w-9 h-9 rounded-full bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-45 border-2 border-[#111111] flex items-center justify-center transition-colors duration-150 text-[#111111]"
+                        className="w-9 h-9 rounded-lg bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-45 border-[2.5px] border-[#111111] flex items-center justify-center transition-colors duration-150 text-[#111111]"
                       >
                         <Minus className="w-4 h-4 stroke-[2.5]" />
                       </button>
@@ -295,7 +295,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                         }}
                         disabled={totalCans >= 12}
                         aria-label={`Add one ${flavor.name} can`}
-                        className="w-9 h-9 rounded-full bg-[var(--theme-accent)] hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] disabled:opacity-45 border-2 border-[#111111] flex items-center justify-center transition-colors duration-150 text-[#111111]"
+                        className="w-9 h-9 rounded-lg bg-[var(--theme-accent)] hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] disabled:opacity-45 border-[2.5px] border-[#111111] flex items-center justify-center transition-colors duration-150 text-[#111111]"
                       >
                         <Plus className="w-4 h-4 stroke-[2.5]" />
                       </button>
@@ -306,7 +306,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
 
               {/* Progress + Add Button */}
               <div className="pt-1">
-                <div className="w-full h-3.5 rounded-full bg-[var(--theme-cream)] border-2 border-[#111111] overflow-hidden mb-4 transition-colors duration-300">
+                <div className="w-full h-4 rounded-none bg-[var(--theme-cream)] border-[2.5px] border-[#111111] overflow-hidden mb-4 transition-colors duration-300">
                   <div
                     className="h-full bg-[var(--theme-primary)] transition-[width,background-color] duration-300"
                     style={{ width: `${(totalCans / 12) * 100}%` }}
@@ -317,7 +317,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                   type="button"
                   disabled={totalCans < 12}
                   onClick={onAddCustomPack}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[var(--theme-primary)] hover:bg-[#111111] disabled:bg-[#111111] disabled:opacity-55 text-[var(--theme-on-primary)] hover:text-[var(--theme-cream)] disabled:text-[var(--theme-cream)] font-extrabold text-base sm:text-lg py-4 px-6 rounded-full ink-border ink-shadow-md transition-[background-color,color,opacity] duration-200 disabled:cursor-not-allowed tabular-nums"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[var(--theme-primary)] hover:bg-[#111111] disabled:bg-[#111111] disabled:opacity-55 text-[var(--theme-on-primary)] hover:text-[var(--theme-cream)] disabled:text-[var(--theme-cream)] font-extrabold text-base sm:text-lg py-4 px-6 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-[background-color,color,opacity] duration-200 disabled:cursor-not-allowed tabular-nums"
                 >
                   {totalCans === 12 ? (
                     <>

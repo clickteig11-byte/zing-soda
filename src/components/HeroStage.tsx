@@ -172,18 +172,18 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             })}
           </div>
 
-          {/* CTA + Calorie Tag */}
+          {/* CTA + Calorie Stamp */}
           <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={onExplorePack}
-              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-sm sm:text-base tracking-wide px-6 sm:px-7 py-3.5 rounded-full ink-border ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
+              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-sm sm:text-base tracking-wide px-6 sm:px-7 py-3.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
             >
               <span>EXPLORE THE PACK</span>
               <ArrowRight className="w-4 h-4 stroke-[2.75]" />
             </button>
 
-            <div className="bg-[var(--theme-cream)] text-[#111111] font-extrabold text-[13px] tracking-wider px-4 py-2 rounded-full border-2 border-[#111111] tabular-nums transition-colors duration-300">
+            <div className="bg-[var(--theme-cream)] text-[#111111] font-extrabold text-[13px] tracking-wider px-4 py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tabular-nums transition-colors duration-300">
               {flavor.calories} CALORIES • NO ADDED SUGAR
             </div>
           </div>
@@ -201,7 +201,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <SparkleIcon className="w-5 h-5 absolute bottom-[22%] left-[6%] -rotate-12" />
             <SparkleIcon className="w-6 h-6 absolute bottom-[18%] right-[6%] rotate-6" />
 
-            <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[11%] left-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-xl px-3 py-1.5 ink-shadow-sm -rotate-3 transition-colors duration-300">
+            <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[11%] left-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300">
               <span className="text-[11px] font-black leading-tight uppercase tracking-tight text-[#111111]">
                 100% REAL
                 <br />
@@ -209,7 +209,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               </span>
             </div>
 
-            <div className="absolute top-[52%] right-[2%] sm:right-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-xl px-3 py-1.5 ink-shadow-sm -rotate-6 transition-colors duration-300">
+            <div className="absolute top-[52%] right-[2%] sm:right-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
               <span className="font-display-anton text-lg sm:text-xl tracking-wide text-[#111111]">
                 FIZZY!
               </span>
@@ -220,10 +220,6 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           <div
             ref={splashRef}
             className="pointer-events-none absolute -top-[18%] -bottom-[26%] -left-[18%] -right-[32%] sm:-right-[38%] z-10 flex items-center justify-center will-change-transform"
-            style={{
-              WebkitMaskImage: 'radial-gradient(ellipse 92% 92% at 54% 48%, #000 78%, transparent 100%)',
-              maskImage: 'radial-gradient(ellipse 92% 92% at 54% 48%, #000 78%, transparent 100%)',
-            }}
           >
             <img
               src="/assets/citrus-splash-layer.png"

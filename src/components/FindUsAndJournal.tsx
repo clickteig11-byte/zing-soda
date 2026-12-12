@@ -55,10 +55,10 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCity(c.city)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border-[2.5px] border-[#111111] transition-[transform,background-color,color] duration-150 ${
+                    className={`px-4 py-2 rounded-none text-xs sm:text-sm font-extrabold border-[2.5px] border-[#111111] ink-shadow-md transition-[transform,background-color,color] duration-150 ${
                       active
                         ? 'bg-[#111111] text-[var(--theme-cream)] -translate-y-0.5'
-                        : 'bg-[var(--theme-cream)] text-[#111111] ink-shadow-sm hover:-translate-y-0.5'
+                        : 'bg-[var(--theme-cream)] text-[#111111] hover:-translate-y-0.5'
                     }`}
                   >
                     {c.city}, {c.state}
@@ -72,11 +72,11 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
             {cityData.spots.map((spot) => (
               <div
                 key={spot.name}
-                className="bg-[var(--theme-cream)] rounded-[24px] ink-border ink-shadow-md p-6 flex flex-col justify-between gap-4 transition-colors duration-300"
+                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 flex flex-col justify-between gap-4 transition-colors duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide bg-[var(--theme-accent)] text-[#111111] px-3 py-1 rounded-full border-2 border-[#111111] transition-colors duration-300">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide bg-[var(--theme-accent)] text-[#111111] px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-300">
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                       {spot.neighborhood}
                     </span>
@@ -86,7 +86,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                   </h3>
                   <p className="mt-1 text-sm font-bold text-[#111111]/75 tabular-nums">{spot.address}</p>
                 </div>
-                <div className="pt-3 border-t-2 border-[#111111]/15 text-xs sm:text-sm font-extrabold text-[var(--theme-primary-ink)] tabular-nums transition-colors duration-300">
+                <div className="pt-3 border-t-[2.5px] border-[#111111]/20 text-xs sm:text-sm font-extrabold text-[var(--theme-primary-ink)] tabular-nums transition-colors duration-300">
                   {spot.aisle}
                 </div>
               </div>
@@ -116,17 +116,17 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
             {JOURNAL_ENTRIES.map((entry) => (
               <article
                 key={entry.id}
-                className="bg-[var(--theme-cream)] rounded-[24px] ink-border ink-shadow-md p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
+                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span
                       style={getBadgeStyle(entry.badgeRole)}
-                      className="text-xs font-extrabold px-3 py-1 rounded-full border-2 border-[#111111] transition-colors duration-300"
+                      className="text-xs font-extrabold px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-300"
                     >
                       {entry.tag}
                     </span>
-                    <span className="text-xs font-extrabold text-[#111111]/75 tabular-nums">
+                    <span className="text-xs font-extrabold text-[#111111]/80 tabular-nums">
                       {entry.readTime}
                     </span>
                   </div>
@@ -141,7 +141,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(entry)}
-                  className="mt-6 inline-flex items-center gap-1.5 font-extrabold text-sm text-[#111111] hover:text-[var(--theme-primary-ink)] transition-colors duration-150 self-start"
+                  className="mt-6 inline-flex items-center gap-1.5 bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 self-start"
                 >
                   <span>READ DISPATCH</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
@@ -156,7 +156,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
       <footer className="bg-[var(--theme-primary)] py-14 sm:py-20 px-5 sm:px-8 lg:px-10 transition-colors duration-300">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <div className="inline-block bg-[var(--theme-cream)] px-5 py-2.5 rounded-full ink-border ink-shadow-sm mb-5 transition-colors duration-300">
+            <div className="inline-block bg-[var(--theme-cream)] px-5 py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md mb-5 transition-colors duration-300">
               <ZingLogo />
             </div>
             <h2 className="font-display-anton text-4xl sm:text-5xl uppercase text-[#111111] hero-headline-shadow leading-[0.95]">
@@ -172,14 +172,14 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
 
           <div className="lg:col-span-6 flex flex-col items-start lg:items-end gap-5">
             {subscribed ? (
-              <div className="w-full max-w-md bg-[var(--theme-accent)] text-[#111111] ink-border ink-shadow-md rounded-full px-6 py-4 flex items-center gap-3 font-extrabold text-sm sm:text-base transition-colors duration-300">
+              <div className="w-full max-w-md bg-[var(--theme-accent)] text-[#111111] border-[2.5px] border-[#111111] ink-shadow-md rounded-lg px-6 py-4 flex items-center gap-3 font-extrabold text-sm sm:text-base transition-colors duration-300">
                 <Check className="w-5 h-5 stroke-[3] shrink-0" />
                 <span>You are on the list! Watch your inbox for our next press run.</span>
               </div>
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="w-full max-w-md bg-[var(--theme-cream)] ink-border ink-shadow-md rounded-full p-1.5 flex items-center gap-2 transition-colors duration-300"
+                className="w-full max-w-md bg-[var(--theme-cream)] border-[2.5px] border-[#111111] ink-shadow-md rounded-lg p-1.5 flex items-center gap-2 transition-colors duration-300"
               >
                 <label htmlFor="zing-newsletter" className="sr-only">
                   Email address
@@ -195,7 +195,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 />
                 <button
                   type="submit"
-                  className="bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full border-2 border-[#111111] transition-colors duration-150 shrink-0"
+                  className="bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-none border-[2.5px] border-[#111111] transition-colors duration-150 shrink-0"
                 >
                   JOIN CLUB
                 </button>
@@ -228,7 +228,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="bg-[var(--theme-cream)] rounded-[28px] ink-border ink-shadow-lg max-w-xl w-full overflow-hidden relative transition-colors duration-300"
+            className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg max-w-xl w-full overflow-hidden relative transition-colors duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Theme Accent Header Strip */}
@@ -239,14 +239,14 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 type="button"
                 onClick={() => setSelectedArticle(null)}
                 aria-label="Close dispatch modal"
-                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[var(--theme-accent)] text-[#111111] border-2 border-[#111111] flex items-center justify-center hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] transition-colors duration-150"
+                className="absolute top-6 right-6 w-10 h-10 rounded-lg bg-[var(--theme-accent)] text-[#111111] border-[2.5px] border-[#111111] ink-shadow-sm flex items-center justify-center hover:bg-[var(--theme-primary)] hover:text-[var(--theme-on-primary)] transition-colors duration-150"
               >
                 <X className="w-5 h-5 stroke-[2.5]" />
               </button>
 
               <span
                 style={getBadgeStyle(selectedArticle.badgeRole)}
-                className="inline-block text-xs font-extrabold px-3 py-1 rounded-full border-2 border-[#111111] mb-4 tabular-nums transition-colors duration-300"
+                className="inline-block text-xs font-extrabold px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md mb-4 tabular-nums transition-colors duration-300"
               >
                 {selectedArticle.tag} • {selectedArticle.readTime}
               </span>
@@ -264,14 +264,14 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 ))}
               </div>
 
-              <div className="mt-6 pt-5 border-t-2 border-[#111111]/15 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 pt-5 border-t-[2.5px] border-[#111111]/20 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedArticle(null);
                     onExplorePack();
                   }}
-                  className="inline-flex items-center gap-2 bg-[var(--theme-primary)] text-[var(--theme-on-primary)] hover:bg-[#111111] hover:text-[var(--theme-cream)] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full border-2 border-[#111111] transition-colors duration-150"
+                  className="inline-flex items-center gap-2 bg-[var(--theme-primary)] text-[var(--theme-on-primary)] hover:bg-[#111111] hover:text-[var(--theme-cream)] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150"
                 >
                   <span>BUILD YOUR 12-PACK</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -279,7 +279,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full border-2 border-[#111111] transition-colors duration-150"
+                  className="bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150"
                 >
                   DONE READING
                 </button>
