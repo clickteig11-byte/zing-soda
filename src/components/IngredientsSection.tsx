@@ -1,0 +1,78 @@
+import React from 'react';
+import { INGREDIENT_PILLARS, getBadgeStyle } from '../data/zingData';
+
+export const IngredientsSection: React.FC = () => {
+  const tickerText =
+    '100% REAL COLD-PRESSED CITRUS • ZERO ARTIFICIAL SWEETENERS • LOUD FIZZ • 35 CALORIES • SMALL-BATCH BOTANICALS • ';
+
+  return (
+    <section
+      id="about"
+      className="bg-[var(--theme-cream)] border-b-[3px] border-[#111111] transition-colors duration-300"
+    >
+      {/* Bold Horizontal Marquee Ticker */}
+      <div className="bg-[#111111] text-[var(--theme-accent)] py-4 overflow-hidden border-b-[3px] border-[#111111] transition-colors duration-300">
+        <div className="marquee-track font-display-anton text-2xl sm:text-3xl tracking-wide uppercase whitespace-nowrap">
+          <span>{tickerText.repeat(3)}</span>
+          <span aria-hidden="true">{tickerText.repeat(3)}</span>
+        </div>
+      </div>
+
+      {/* Editorial Botanical Craft Showcase */}
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
+          <div className="lg:col-span-6">
+            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111]">
+              REAL FRUIT. WILD HERBS. ZERO SHORTCUTS.
+            </h2>
+            <p className="mt-4 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-[48ch]">
+              Every can starts with cold-pressed orchard juice and fresh botanical infusions — steeped at dawn and carbonated crisp so the aroma jumps out when you pop the tab.
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-[28px] overflow-hidden ink-border ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
+              <img
+                src="/assets/botanical-ingredients.jpg"
+                alt="Fresh sliced Japanese yuzu, ruby blood oranges, ripe peaches, mint, and rosemary on cream limestone"
+                className="w-full aspect-[16/9] object-cover block"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 3 Crisp Editorial Botanical Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {INGREDIENT_PILLARS.map((item) => (
+            <article
+              key={item.title}
+              className="bg-[var(--theme-cream)] rounded-[24px] ink-border ink-shadow-md p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span
+                    style={getBadgeStyle(item.badgeRole)}
+                    className="text-xs font-extrabold px-3 py-1 rounded-full border-2 border-[#111111] tracking-wider tabular-nums transition-colors duration-300"
+                  >
+                    {item.badge}
+                  </span>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111]/75">
+                    {item.origin}
+                  </span>
+                </div>
+                <h3 className="font-display-anton text-2xl sm:text-3xl uppercase text-[#111111] leading-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm font-extrabold text-[var(--theme-primary-ink)] transition-colors duration-300">
+                  {item.headline}
+                </p>
+                <p className="mt-3 text-sm sm:text-base font-medium leading-relaxed text-[#111111]/85">
+                  {item.body}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

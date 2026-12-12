@@ -1,0 +1,44 @@
+{
+  "id": "01-zing-soda",
+  "brand": "ZING! Sparkling Botanical Soda",
+  "headline": "CRISP. LOUD. CITRUS.",
+  "palette": {
+    "primary_orange": "#FF4D1C",
+    "cream": "#FFF9ED",
+    "butter_yellow": "#FFD43B",
+    "ink_black": "#111111"
+  },
+  "fonts": {
+    "display": "Anton",
+    "body": "Plus Jakarta Sans"
+  },
+  "prompt_file": "01-zing-soda/ANTIGRAVITY_PROMPT.md",
+  "reference_image": "01-zing-soda/public/assets/hero-keyframe-ref.jpg",
+  "assets": [
+    {
+      "filename": "hero-keyframe-ref.jpg",
+      "type": "included_reference",
+      "desc": "Approved 16:9 hero mockup showing the orange/cream split layout, bold stacked headline, flavor pills, and frosted ZING! can bursting through citrus splash."
+    },
+    {
+      "filename": "can-yuzu.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Photorealistic frosted aluminum 12oz soda can labeled 'ZING! SPARKLING CITRUS - YUZU' with cold condensation droplets, bright yellow-orange retro stripes, and yuzu fruit illustration, tilted dynamically at 15 degrees, isolated on a pure transparent background with no text outside the can and no splash."
+    },
+    {
+      "filename": "can-blood-orange.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Photorealistic frosted aluminum 12oz soda can labeled 'ZING! SPARKLING CITRUS - BLOOD ORANGE' with cold condensation droplets, crimson-coral and cream retro stripes, and blood orange illustration, tilted dynamically at 15 degrees, isolated on a pure transparent background with no text outside the can and no splash."
+    },
+    {
+      "filename": "can-peach.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Photorealistic frosted aluminum 12oz soda can labeled 'ZING! SPARKLING CITRUS - WILD PEACH' with cold condensation droplets, warm peach-pink and cream retro stripes, and peach illustration, tilted dynamically at 15 degrees, isolated on a pure transparent background with no text outside the can and no splash."
+    },
+    {
+      "filename": "citrus-splash-layer.png",
+      "type": "generate_in_antigravity",
+      "prompt": "Dynamic high-speed studio splash of sparkling orange citrus soda water with floating fresh yuzu slices, blood orange wedges, green citrus leaves, and crystal ice cubes, isolated on a pure transparent background with no can and no text."
+    }
+  ]
+}
