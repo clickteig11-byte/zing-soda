@@ -32,7 +32,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
       {/* Stockists Section */}
       <section
         id="find-us"
-        className="bg-[var(--theme-accent)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
+        className="scroll-mt-24 bg-[var(--theme-accent)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
       >
         <div className="max-w-[1360px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -98,7 +98,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
       {/* Editorial Fizz Journal */}
       <section
         id="journal"
-        className="bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
+        className="scroll-mt-24 bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
       >
         <div className="max-w-[1360px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

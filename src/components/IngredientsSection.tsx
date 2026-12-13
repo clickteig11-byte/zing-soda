@@ -8,7 +8,7 @@ export const IngredientsSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-[var(--theme-primary)] border-b-[3px] border-[#111111] transition-colors duration-300"
+      className="scroll-mt-24 bg-[var(--theme-primary)] border-b-[3px] border-[#111111] transition-colors duration-300"
     >
       {/* Bold Horizontal Marquee Ticker */}
       <div className="bg-[#111111] text-[var(--theme-accent)] py-4 overflow-hidden border-b-[3px] border-[#111111] transition-colors duration-300">

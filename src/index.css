@@ -128,8 +128,8 @@ body {
 
 @keyframes canPopIn {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.9) rotate(-8deg);
+    opacity: 0.75;
+    transform: translate3d(0, 14px, 0) scale(0.92) rotate(-6deg);
   }
   100% {
     opacity: 1;
@@ -138,7 +138,7 @@ body {
 }
 
 .can-enter {
-  animation: canPopIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: canPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,10 +31,15 @@ export const HeroStage: React.FC<HeroStageProps> = ({
   const canRef = useRef<HTMLDivElement>(null);
   const badgeLayerRef = useRef<HTMLDivElement>(null);
   const [animKey, setAnimKey] = useState(0);
+  const isFirstRender = useRef(true);
 
   const flavor = FLAVORS.find((f) => f.id === activeFlavor) ?? FLAVORS[0];
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
     setAnimKey((k) => k + 1);
   }, [activeFlavor]);
 
@@ -98,7 +103,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
       id="top"
       ref={stageRef}
       style={{ backgroundColor: 'var(--theme-primary)' }}
-      className="relative min-h-[100svh] w-full overflow-hidden transition-[background-color] duration-300 flex items-center pt-24 pb-12 sm:pt-28 lg:pt-24 lg:pb-8 border-b-[3px] border-[#111111]"
+      className="relative min-h-[100svh] w-full overflow-hidden transition-[background-color] duration-300 flex items-center pt-20 pb-6 sm:pt-28 sm:pb-12 lg:pt-24 lg:pb-8 border-b-[3px] border-[#111111]"
     >
       {/* Sweeping Cream Wave Right 45% Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -114,16 +119,16 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           />
         </svg>
         <div
-          className="lg:hidden absolute inset-x-0 bottom-0 h-[44%] bg-[var(--theme-cream)] transition-[background-color] duration-300"
+          className="lg:hidden absolute inset-x-0 bottom-0 h-[37%] sm:h-[44%] bg-[var(--theme-cream)] transition-[background-color] duration-300"
           style={{ clipPath: 'ellipse(95% 88% at 62% 100%)' }}
         />
         <div className="hidden lg:block absolute top-0 right-0 w-[26%] h-[42%] halftone-cream opacity-80" />
       </div>
 
-      <div className="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
+      <div className="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-8 lg:gap-4">
         {/* Left 55%: Stacked Display Copy + Interactive Flavor Switcher */}
         <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start">
-          <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(4.6rem,8.8vw,9rem)] leading-[0.89] tracking-[-0.015em] select-none">
+          <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(3.75rem,8.8vw,9rem)] leading-[0.89] tracking-[-0.015em] select-none">
             <span className="block">CRISP.</span>
             <span className="block">LOUD.</span>
             <span className="block">CITRUS.</span>
@@ -131,7 +136,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
           <p
             style={{ color: 'var(--theme-on-primary)' }}
-            className="mt-5 sm:mt-6 font-bold text-base sm:text-xl leading-snug max-w-[38ch] transition-colors duration-300"
+            className="mt-3 sm:mt-6 font-bold text-sm sm:text-xl leading-snug max-w-[38ch] transition-colors duration-300"
           >
             Botanical sparkling soda made with real cold-pressed citrus, wild herbs &amp; loud fizz. Zero junk.
           </p>
@@ -140,7 +145,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           <div
             role="radiogroup"
             aria-label="Choose active soda flavor"
-            className="mt-6 flex flex-wrap items-center gap-3"
+            className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3"
           >
             {FLAVORS.map((item) => {
               const isSelected = item.id === activeFlavor;
@@ -154,7 +159,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                   style={{
                     backgroundColor: isSelected ? item.accentHex : item.cardBgHex,
                   }}
-                  className={`relative font-extrabold text-xs sm:text-sm tracking-wide px-4 sm:px-5 py-2.5 rounded-full ink-border transition-[transform,background-color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] text-[#111111] ${
+                  className={`relative font-extrabold text-xs sm:text-sm tracking-wide px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full ink-border transition-[transform,background-color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] text-[#111111] ${
                     isSelected
                       ? 'ink-shadow-md -translate-y-1'
                       : 'ink-shadow-sm hover:-translate-y-0.5'
@@ -173,33 +178,33 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
 
           {/* CTA + Calorie Stamp */}
-          <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-4 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onClick={onExplorePack}
-              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-sm sm:text-base tracking-wide px-6 sm:px-7 py-3.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
+              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-xs sm:text-base tracking-wide px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
             >
               <span>EXPLORE THE PACK</span>
               <ArrowRight className="w-4 h-4 stroke-[2.75]" />
             </button>
 
-            <div className="bg-[var(--theme-cream)] text-[#111111] font-extrabold text-[13px] tracking-wider px-4 py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tabular-nums transition-colors duration-300">
+            <div className="bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-[13px] tracking-wider px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tabular-nums transition-colors duration-300">
               {flavor.calories} CALORIES • NO ADDED SUGAR
             </div>
           </div>
         </div>
 
         {/* Right 45%: Layered 2.5D Product Parallax Stage */}
-        <div className="lg:col-span-6 xl:col-span-5 relative h-[410px] sm:h-[500px] lg:h-[640px] flex items-center justify-center">
+        <div className="lg:col-span-6 xl:col-span-5 relative h-[280px] sm:h-[480px] lg:h-[640px] flex items-center justify-center">
           {/* Layer 1: Comic Sparkles & Pop Stickers */}
           <div
             ref={badgeLayerRef}
             className="pointer-events-none absolute inset-0 z-30 will-change-transform"
             aria-hidden="true"
           >
-            <SparkleIcon className="w-8 h-8 absolute top-[12%] left-[22%] rotate-12" />
-            <SparkleIcon className="w-5 h-5 absolute bottom-[22%] left-[6%] -rotate-12" />
-            <SparkleIcon className="w-6 h-6 absolute bottom-[18%] right-[6%] rotate-6" />
+            <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 absolute top-[8%] sm:top-[12%] left-[18%] sm:left-[22%] rotate-12" />
+            <SparkleIcon className="w-4 h-4 sm:w-5 sm:h-5 absolute bottom-[18%] sm:bottom-[22%] left-[6%] -rotate-12" />
+            <SparkleIcon className="w-5 h-5 sm:w-6 sm:h-6 absolute bottom-[14%] sm:bottom-[18%] right-[6%] rotate-6" />
 
             <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[11%] left-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300">
               <span className="text-[11px] font-black leading-tight uppercase tracking-tight text-[#111111]">
@@ -209,8 +214,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               </span>
             </div>
 
-            <div className="absolute top-[52%] right-[2%] sm:right-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
-              <span className="font-display-anton text-lg sm:text-xl tracking-wide text-[#111111]">
+            <div className="absolute top-[42%] sm:top-[52%] right-[2%] sm:right-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3 sm:px-3.5 py-1 sm:py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
+              <span className="font-display-anton text-base sm:text-xl tracking-wide text-[#111111]">
                 FIZZY!
               </span>
             </div>
@@ -219,7 +224,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Layer 2: Transparent Citrus Liquid Splash (0.35x parallax) */}
           <div
             ref={splashRef}
-            className="pointer-events-none absolute -top-[18%] -bottom-[26%] -left-[18%] -right-[32%] sm:-right-[38%] z-10 flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute -top-[14%] sm:-top-[18%] -bottom-[16%] sm:-bottom-[26%] -left-[14%] sm:-left-[18%] -right-[22%] sm:-right-[38%] z-10 flex items-center justify-center will-change-transform"
           >
             <img
               src="/assets/citrus-splash-layer.png"
@@ -235,13 +240,13 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           {/* Layer 3: Active Frosted ZING! Soda Can (0.75x parallax + 3D tilt) */}
           <div
             ref={canRef}
-            className="relative z-20 w-[72%] max-w-[390px] sm:max-w-[440px] lg:max-w-[490px] aspect-[3/4] flex items-center justify-center will-change-transform"
+            className="relative z-20 w-[62%] sm:w-[72%] max-w-[240px] sm:max-w-[440px] lg:max-w-[490px] aspect-[3/4] flex items-center justify-center will-change-transform"
           >
             <img
               key={`${flavor.id}-${animKey}`}
               src={flavor.image}
               alt={`Frosted ZING! ${flavor.name} 12oz soda can`}
-              className="can-enter w-full h-full object-contain select-none"
+              className={`${animKey > 0 ? 'can-enter ' : ''}w-full h-full object-contain select-none`}
               style={{
                 filter: 'drop-shadow(0 28px 34px rgba(17, 17, 17, 0.28))',
               }}

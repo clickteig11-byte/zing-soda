@@ -35,7 +35,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
   return (
     <section
       id="flavors"
-      className="bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
+      className="scroll-mt-24 bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
     >
       <div className="max-w-[1360px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -154,7 +154,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
         {/* Interactive Build Your 12-Pack Crate Studio */}
         <div
           id="pack-builder"
-          className="bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
+          className="scroll-mt-28 bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: Visual 12-Slot Soda Crate */}
