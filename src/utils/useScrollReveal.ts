@@ -32,6 +32,16 @@ export function useScrollReveal() {
 
     elements.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    const mut = new MutationObserver(() => {
+      document.querySelectorAll<HTMLElement>('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
+        observer.observe(el);
+      });
+    });
+    mut.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mut.disconnect();
+      observer.disconnect();
+    };
   }, []);
 }
