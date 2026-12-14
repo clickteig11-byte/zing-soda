@@ -37,7 +37,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
         <div className="max-w-[1360px] mx-auto">
           <div className="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
+              <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.91] tracking-[-0.015em] text-[#111111]">
                 FIND COLD CANS NEAR YOU
               </h2>
               <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85 max-w-[46ch]">
@@ -109,7 +109,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
         <div className="max-w-[1360px] mx-auto">
           <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
+              <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.91] tracking-[-0.015em] text-[#111111]">
                 THE ZING! JOURNAL
               </h2>
               <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85">
@@ -221,7 +221,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
             <div className="inline-block bg-[var(--theme-cream)] px-5 py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md mb-5 transition-colors duration-300">
               <ZingLogo />
             </div>
-            <h2 className="font-display-anton text-4xl sm:text-5xl uppercase text-[#111111] hero-headline-shadow leading-[0.95]">
+            <h2 className="font-display-anton text-4xl sm:text-5xl lg:text-6xl uppercase text-[#111111] hero-headline-shadow leading-[0.94] tracking-[-0.015em]">
               GET FIRST CRACK AT SEASONAL DROPS.
             </h2>
             <p

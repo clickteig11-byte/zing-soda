@@ -22,7 +22,7 @@ export const IngredientsSection: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
           <div className="lg:col-span-6 reveal-on-scroll">
-            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111] hero-headline-shadow">
+            <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.91] tracking-[-0.015em] text-[#111111] hero-headline-shadow">
               REAL FRUIT. WILD HERBS. ZERO SHORTCUTS.
             </h2>
             <p

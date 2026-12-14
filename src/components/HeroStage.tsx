@@ -133,20 +133,20 @@ export const HeroStage: React.FC<HeroStageProps> = ({
       </div>
 
       <div className="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-8 lg:gap-4">
-        {/* Left 55%: Stacked Display Copy + Interactive Flavor Switcher */}
-        <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start relative z-20">
-          <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(4.4rem,9.8vw,10.5rem)] leading-[0.87] tracking-[-0.015em] select-none">
-            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+        {/* Left 55%: Stacked Display Copy (z-10) + Interactive Flavor Switcher & CTA (z-30) */}
+        <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start relative">
+          <h1 className="relative z-10 font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(4.4rem,13.5vw,6.5rem)] lg:text-[clamp(5.2rem,12.2vw,13.5rem)] leading-[0.86] tracking-[-0.02em] select-none lg:whitespace-nowrap">
+            <span className="block overflow-hidden pr-4 pb-2 -mr-4 -mb-2">
               <span className="hero-line-inner block" style={{ animationDelay: '60ms' }}>
                 CRISP.
               </span>
             </span>
-            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+            <span className="block overflow-hidden pr-4 pb-2 -mr-4 -mb-2">
               <span className="hero-line-inner block" style={{ animationDelay: '140ms' }}>
                 LOUD.
               </span>
             </span>
-            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+            <span className="block overflow-hidden pr-4 pb-2 -mr-4 -mb-2">
               <span className="hero-line-inner block" style={{ animationDelay: '220ms' }}>
                 CITRUS.
               </span>
@@ -155,7 +155,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
           <p
             style={{ color: 'var(--theme-on-primary)', animationDelay: '300ms' }}
-            className="hero-fade-up mt-3 sm:mt-6 font-bold text-sm sm:text-xl leading-snug max-w-[38ch] transition-colors duration-300"
+            className="hero-fade-up relative z-30 mt-3 sm:mt-6 font-bold text-sm sm:text-xl leading-snug max-w-[36ch] transition-colors duration-300"
           >
             Botanical sparkling soda made with real cold-pressed citrus, wild herbs &amp; loud fizz. Zero junk.
           </p>
@@ -164,7 +164,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           <div
             role="radiogroup"
             aria-label="Choose active soda flavor"
-            className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3"
+            className="relative z-30 mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3"
           >
             {FLAVORS.map((item, idx) => {
               const isSelected = item.id === activeFlavor;
@@ -198,7 +198,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
           </div>
 
           {/* CTA + Calorie Stamp */}
-          <div className="mt-4 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+          <div className="relative z-30 mt-4 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onClick={onExplorePack}
@@ -257,10 +257,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             </div>
           </div>
 
-          {/* Layer 2: Transparent Citrus Liquid Splash (feathered + generous bleed) */}
+          {/* Layer 2: Transparent Citrus Liquid Splash (z-20 in front of z-10 headline) */}
           <div
             ref={splashRef}
-            className="pointer-events-none absolute -top-[18%] sm:-top-[22%] -bottom-[24%] sm:-bottom-[32%] -left-[16%] sm:-left-[20%] -right-[28%] sm:-right-[45%] z-10 flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute -top-[18%] sm:-top-[22%] -bottom-[24%] sm:-bottom-[32%] -left-[16%] sm:-left-[20%] -right-[28%] sm:-right-[45%] z-20 flex items-center justify-center will-change-transform"
           >
             <div
               className="hero-stage-enter w-full h-full flex items-center justify-center"
@@ -282,7 +282,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             </div>
           </div>
 
-          {/* Layer 3: Active Frosted ZING! Soda Can (0.75x parallax + 3D tilt) */}
+          {/* Layer 3: Active Frosted ZING! Soda Can (z-20 in front of splash & headline) */}
           <div
             id="hero-can-anchor"
             ref={canRef}

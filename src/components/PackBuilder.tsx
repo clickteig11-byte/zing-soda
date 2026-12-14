@@ -40,7 +40,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
       <div className="max-w-[1360px] mx-auto">
         <div className="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
+            <h2 className="font-display-anton text-5xl sm:text-7xl lg:text-[5.25rem] uppercase leading-[0.91] tracking-[-0.015em] text-[#111111]">
               COLD-PRESSED FLAVOR LINEUP
             </h2>
             <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85 max-w-[54ch]">
