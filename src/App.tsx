@@ -5,9 +5,12 @@ import { PackBuilder } from './components/PackBuilder';
 import { IngredientsSection } from './components/IngredientsSection';
 import { FindUsAndJournal } from './components/FindUsAndJournal';
 import { CartDrawer, CartItem } from './components/CartDrawer';
+import { FlyingCanOverlay } from './components/FlyingCanOverlay';
+import { useScrollReveal } from './utils/useScrollReveal';
 import { FLAVOR_THEMES, FLAVORS, FlavorId } from './data/zingData';
 
 export function App() {
+  useScrollReveal();
   const [activeFlavor, setActiveFlavor] = useState<FlavorId>('yuzu');
   const [packCounts, setPackCounts] = useState<Record<FlavorId, number>>({
     yuzu: 4,
@@ -133,6 +136,8 @@ export function App() {
         onOpenCart={() => setCartOpen(true)}
         onScrollTo={scrollTo}
       />
+
+      <FlyingCanOverlay activeFlavor={activeFlavor} />
 
       <main>
         <HeroStage

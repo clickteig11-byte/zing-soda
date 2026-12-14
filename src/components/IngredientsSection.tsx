@@ -32,7 +32,7 @@ export const IngredientsSection: React.FC = () => {
               Every can starts with cold-pressed orchard juice and fresh botanical infusions — steeped at dawn and carbonated crisp so the aroma jumps out when you pop the tab.
             </p>
           </div>
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 reveal-on-scroll">
             <div className="rounded-xl overflow-hidden border-[3px] border-[#111111] ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
               <img
                 src="/assets/botanical-ingredients.jpg"
@@ -45,10 +45,12 @@ export const IngredientsSection: React.FC = () => {
 
         {/* 3 Crisp Editorial Botanical Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {INGREDIENT_PILLARS.map((item) => (
+          {INGREDIENT_PILLARS.map((item, idx) => (
             <article
               key={item.title}
-              className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
+              className={`reveal-on-scroll ${
+                idx === 0 ? 'reveal-delay-1' : idx === 1 ? 'reveal-delay-2' : 'reveal-delay-3'
+              } bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">

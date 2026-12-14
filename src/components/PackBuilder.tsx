@@ -54,14 +54,15 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
 
         {/* 3 Pop-Art Flavor Showcase Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16 sm:mb-20">
-          {FLAVORS.map((flavor) => {
+          {FLAVORS.map((flavor, idx) => {
             const isActive = flavor.id === activeFlavor;
+            const delayClass = idx === 0 ? 'reveal-delay-1' : idx === 1 ? 'reveal-delay-2' : 'reveal-delay-3';
             return (
               <article
                 key={flavor.id}
                 onClick={() => onSelectFlavor(flavor.id)}
                 style={{ backgroundColor: flavor.cardBgHex }}
-                className={`rounded-xl border-[3px] border-[#111111] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-y-1 ${
+                className={`reveal-on-scroll ${delayClass} rounded-xl border-[3px] border-[#111111] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-y-1 ${
                   isActive ? 'ink-shadow-lg -translate-y-1' : 'ink-shadow-md'
                 }`}
               >
@@ -98,12 +99,16 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                     <p className="mt-1.5 text-sm font-bold text-[#111111]/85">{flavor.tagline}</p>
                   </div>
 
-                  <div className="my-6 h-56 sm:h-64 flex items-center justify-center relative">
+                  <div
+                    data-flavor-dock={flavor.id}
+                    className="my-6 h-56 sm:h-64 flex items-center justify-center relative"
+                  >
                     <div
                       className="absolute w-44 h-44 rounded-lg border-2 border-dashed border-[#111111]/30 rotate-6"
                       aria-hidden="true"
                     />
                     <img
+                      data-flavor-dock-img={flavor.id}
                       src={flavor.image}
                       alt={`ZING! ${flavor.name} can`}
                       className="relative z-10 h-full w-auto object-contain transition-transform duration-200 hover:scale-105"
@@ -154,7 +159,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
         {/* Interactive Build Your 12-Pack Crate Studio */}
         <div
           id="pack-builder"
-          className="scroll-mt-28 bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
+          className="reveal-on-scroll scroll-mt-28 bg-[var(--theme-accent)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-10 lg:p-12 transition-colors duration-300"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: Visual 12-Slot Soda Crate */}
@@ -183,13 +188,14 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                             ? `Slot ${idx + 1}: ${info.name}. Click to remove one can.`
                             : `Empty crate slot ${idx + 1}`
                         }
-                        className={`aspect-square rounded-lg flex flex-col items-center justify-center p-1.5 relative overflow-hidden transition-[transform,background-color] duration-150 ${
+                        className={`reveal-on-scroll aspect-square rounded-lg flex flex-col items-center justify-center p-1.5 relative overflow-hidden transition-[transform,background-color] duration-150 ${
                           info
                             ? 'border-[2.5px] border-[#111111] ink-shadow-sm hover:scale-95 cursor-pointer'
                             : 'border-2 border-dashed border-[#111111]/40 bg-[var(--theme-cream)] cursor-default'
                         }`}
                         style={{
                           backgroundColor: info ? info.cardBgHex : undefined,
+                          transitionDelay: `${(idx % 4) * 45}ms`,
                         }}
                       >
                         {info ? (

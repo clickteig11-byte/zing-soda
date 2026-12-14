@@ -118,10 +118,12 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {JOURNAL_ENTRIES.map((entry) => (
+            {JOURNAL_ENTRIES.map((entry, idx) => (
               <article
                 key={entry.id}
-                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md overflow-hidden flex flex-col justify-between transition-colors duration-300"
+                className={`reveal-on-scroll ${
+                  idx === 0 ? 'reveal-delay-1' : idx === 1 ? 'reveal-delay-2' : 'reveal-delay-3'
+                } bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md overflow-hidden flex flex-col justify-between transition-colors duration-300`}
               >
                 <div>
                   {/* Editorial Visual Header */}

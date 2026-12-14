@@ -127,8 +127,8 @@ export const HeroStage: React.FC<HeroStageProps> = ({
 
       <div className="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-8 lg:gap-4">
         {/* Left 55%: Stacked Display Copy + Interactive Flavor Switcher */}
-        <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start">
-          <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(3.75rem,8.8vw,9rem)] leading-[0.89] tracking-[-0.015em] select-none">
+        <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start relative z-20">
+          <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(4.4rem,9.8vw,10.5rem)] leading-[0.87] tracking-[-0.015em] select-none">
             <span className="block">CRISP.</span>
             <span className="block">LOUD.</span>
             <span className="block">CITRUS.</span>
@@ -195,18 +195,18 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         </div>
 
         {/* Right 45%: Layered 2.5D Product Parallax Stage */}
-        <div className="lg:col-span-6 xl:col-span-5 relative h-[280px] sm:h-[480px] lg:h-[640px] flex items-center justify-center">
+        <div className="lg:col-span-6 xl:col-span-6 relative h-[320px] sm:h-[520px] lg:h-[680px] flex items-center justify-center">
           {/* Layer 1: Comic Sparkles & Pop Stickers */}
           <div
             ref={badgeLayerRef}
             className="pointer-events-none absolute inset-0 z-30 will-change-transform"
             aria-hidden="true"
           >
-            <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 absolute top-[8%] sm:top-[12%] left-[18%] sm:left-[22%] rotate-12" />
-            <SparkleIcon className="w-4 h-4 sm:w-5 sm:h-5 absolute bottom-[18%] sm:bottom-[22%] left-[6%] -rotate-12" />
-            <SparkleIcon className="w-5 h-5 sm:w-6 sm:h-6 absolute bottom-[14%] sm:bottom-[18%] right-[6%] rotate-6" />
+            <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 absolute top-[6%] sm:top-[10%] left-[12%] sm:left-[16%] rotate-12" />
+            <SparkleIcon className="w-4 h-4 sm:w-5 sm:h-5 absolute bottom-[16%] sm:bottom-[20%] left-[4%] -rotate-12" />
+            <SparkleIcon className="w-5 h-5 sm:w-6 sm:h-6 absolute bottom-[12%] sm:bottom-[16%] right-[4%] rotate-6" />
 
-            <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[11%] left-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300">
+            <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[10%] left-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300">
               <span className="text-[11px] font-black leading-tight uppercase tracking-tight text-[#111111]">
                 100% REAL
                 <br />
@@ -214,35 +214,41 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               </span>
             </div>
 
-            <div className="absolute top-[42%] sm:top-[52%] right-[2%] sm:right-[4%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3 sm:px-3.5 py-1 sm:py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
+            <div className="absolute top-[40%] sm:top-[50%] right-[0%] sm:right-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3 sm:px-3.5 py-1 sm:py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
               <span className="font-display-anton text-base sm:text-xl tracking-wide text-[#111111]">
                 FIZZY!
               </span>
             </div>
           </div>
 
-          {/* Layer 2: Transparent Citrus Liquid Splash (0.35x parallax) */}
+          {/* Layer 2: Transparent Citrus Liquid Splash (feathered + generous bleed) */}
           <div
             ref={splashRef}
-            className="pointer-events-none absolute -top-[14%] sm:-top-[18%] -bottom-[16%] sm:-bottom-[26%] -left-[14%] sm:-left-[18%] -right-[22%] sm:-right-[38%] z-10 flex items-center justify-center will-change-transform"
+            className="pointer-events-none absolute -top-[18%] sm:-top-[22%] -bottom-[24%] sm:-bottom-[32%] -left-[16%] sm:-left-[20%] -right-[28%] sm:-right-[45%] z-10 flex items-center justify-center will-change-transform"
           >
             <img
               src="/assets/citrus-splash-layer.png"
               alt=""
               aria-hidden="true"
-              className="w-full h-full object-contain select-none"
+              className="w-full h-full object-contain select-none scale-[1.35]"
               style={{
                 filter: 'drop-shadow(0 12px 24px rgba(var(--theme-halftone-rgb), 0.22))',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
+                maskImage:
+                  'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
               }}
             />
           </div>
 
           {/* Layer 3: Active Frosted ZING! Soda Can (0.75x parallax + 3D tilt) */}
           <div
+            id="hero-can-anchor"
             ref={canRef}
-            className="relative z-20 w-[62%] sm:w-[72%] max-w-[240px] sm:max-w-[440px] lg:max-w-[490px] aspect-[3/4] flex items-center justify-center will-change-transform"
+            className="relative z-20 w-[84%] sm:w-[82%] max-w-[310px] sm:max-w-[490px] lg:max-w-[580px] aspect-[3/4] flex items-center justify-center will-change-transform"
           >
             <img
+              id="hero-can-img"
               key={`${flavor.id}-${animKey}`}
               src={flavor.image}
               alt={`Frosted ZING! ${flavor.name} 12oz soda can`}
