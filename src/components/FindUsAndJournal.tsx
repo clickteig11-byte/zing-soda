@@ -86,8 +86,13 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                   </h3>
                   <p className="mt-1 text-sm font-bold text-[#111111]/75 tabular-nums">{spot.address}</p>
                 </div>
-                <div className="pt-3 border-t-[2.5px] border-[#111111]/20 text-xs sm:text-sm font-extrabold text-[var(--theme-primary-ink)] tabular-nums transition-colors duration-300">
-                  {spot.aisle}
+                <div className="pt-3 border-t-[2.5px] border-[#111111]/20 flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-[var(--theme-primary-ink)] tabular-nums transition-colors duration-300">
+                  <span>{spot.aisle}</span>
+                  <span className="inline-flex items-center gap-1 shrink-0" title="Yuzu, Blood Orange & Wild Peach stocked">
+                    <span className="w-3 h-3 rounded-none border-[1.5px] border-[#111111] bg-[#FFD43B]" />
+                    <span className="w-3 h-3 rounded-none border-[1.5px] border-[#111111] bg-[#FF785A]" />
+                    <span className="w-3 h-3 rounded-none border-[1.5px] border-[#111111] bg-[#FFBE6B]" />
+                  </span>
                 </div>
               </div>
             ))}
@@ -116,36 +121,90 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
             {JOURNAL_ENTRIES.map((entry) => (
               <article
                 key={entry.id}
-                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300"
+                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md overflow-hidden flex flex-col justify-between transition-colors duration-300"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span
-                      style={getBadgeStyle(entry.badgeRole)}
-                      className="text-xs font-extrabold px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-300"
-                    >
-                      {entry.tag}
-                    </span>
-                    <span className="text-xs font-extrabold text-[#111111]/80 tabular-nums">
-                      {entry.readTime}
-                    </span>
+                  {/* Editorial Visual Header */}
+                  <div className="h-44 sm:h-48 border-b-[3px] border-[#111111] overflow-hidden relative bg-[var(--theme-accent-soft)]">
+                    {entry.id === 'cold-press' && (
+                      <img
+                        src="/assets/botanical-ingredients.jpg"
+                        alt="Cold-pressed citrus and fresh botanicals"
+                        className="w-full h-full object-cover block"
+                      />
+                    )}
+                    {entry.id === 'loud-fizz' && (
+                      <div className="w-full h-full halftone-cream flex items-center justify-center gap-1 px-4 pt-3">
+                        <img
+                          src="/assets/can-yuzu.png"
+                          alt="ZING! Yuzu can"
+                          className="h-[88%] w-auto object-contain -rotate-6 -mr-3"
+                          style={{ filter: 'drop-shadow(0 8px 12px rgba(17,17,17,0.22))' }}
+                        />
+                        <img
+                          src="/assets/can-blood-orange.png"
+                          alt="ZING! Blood Orange can"
+                          className="h-[96%] w-auto object-contain z-10"
+                          style={{ filter: 'drop-shadow(0 10px 14px rgba(17,17,17,0.26))' }}
+                        />
+                        <img
+                          src="/assets/can-peach.png"
+                          alt="ZING! Wild Peach can"
+                          className="h-[88%] w-auto object-contain rotate-6 -ml-3"
+                          style={{ filter: 'drop-shadow(0 8px 12px rgba(17,17,17,0.22))' }}
+                        />
+                      </div>
+                    )}
+                    {entry.id === 'loud-stripes' && (
+                      <div className="w-full h-full bg-[var(--theme-primary)] relative flex items-center justify-center overflow-hidden">
+                        <div className="absolute inset-0 halftone-cream opacity-35" aria-hidden="true" />
+                        <img
+                          src="/assets/citrus-splash-layer.png"
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-125 opacity-90"
+                        />
+                        <img
+                          src="/assets/can-yuzu.png"
+                          alt="ZING! Yuzu can packaging design"
+                          className="relative z-10 h-[108%] w-auto object-contain rotate-12 translate-y-2"
+                          style={{ filter: 'drop-shadow(0 12px 16px rgba(17,17,17,0.32))' }}
+                        />
+                      </div>
+                    )}
                   </div>
-                  <h3 className="font-display-anton text-2xl sm:text-3xl uppercase leading-[1.02] text-[#111111]">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base font-medium text-[#111111]/85 leading-relaxed">
-                    {entry.excerpt}
-                  </p>
+
+                  <div className="p-6 sm:p-7 pb-0">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span
+                        style={getBadgeStyle(entry.badgeRole)}
+                        className="text-xs font-extrabold px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-300"
+                      >
+                        {entry.tag}
+                      </span>
+                      <span className="text-xs font-extrabold text-[#111111]/80 tabular-nums">
+                        {entry.readTime}
+                      </span>
+                    </div>
+                    <h3 className="font-display-anton text-2xl sm:text-3xl uppercase leading-[1.02] text-[#111111]">
+                      {entry.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base font-medium text-[#111111]/85 leading-relaxed">
+                      {entry.excerpt}
+                    </p>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedArticle(entry)}
-                  className="mt-6 inline-flex items-center gap-1.5 bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 self-start"
-                >
-                  <span>READ DISPATCH</span>
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                </button>
+                <div className="p-6 sm:p-7 pt-6">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedArticle(entry)}
+                    className="inline-flex items-center gap-1.5 bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 self-start"
+                  >
+                    <span>READ DISPATCH</span>
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                  </button>
+                </div>
               </article>
             ))}
           </div>

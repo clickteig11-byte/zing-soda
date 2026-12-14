@@ -183,21 +183,30 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                             ? `Slot ${idx + 1}: ${info.name}. Click to remove one can.`
                             : `Empty crate slot ${idx + 1}`
                         }
-                        className={`aspect-square rounded-lg flex flex-col items-center justify-center p-1.5 transition-[transform,background-color] duration-150 ${
+                        className={`aspect-square rounded-lg flex flex-col items-center justify-center p-1.5 relative overflow-hidden transition-[transform,background-color] duration-150 ${
                           info
                             ? 'border-[2.5px] border-[#111111] ink-shadow-sm hover:scale-95 cursor-pointer'
                             : 'border-2 border-dashed border-[#111111]/40 bg-[var(--theme-cream)] cursor-default'
                         }`}
                         style={{
-                          backgroundColor: info ? info.accentHex : undefined,
+                          backgroundColor: info ? info.cardBgHex : undefined,
                         }}
                       >
                         {info ? (
                           <>
-                            <span className="font-display-anton text-xs sm:text-sm leading-none text-[#111111]">
-                              ZING!
-                            </span>
-                            <span className="text-[10px] font-extrabold uppercase tracking-tight text-[#111111] mt-0.5 truncate max-w-full px-1">
+                            <img
+                              src={info.image}
+                              alt=""
+                              aria-hidden="true"
+                              className={`h-[70%] w-auto object-contain select-none pointer-events-none ${
+                                idx % 2 === 0 ? '-rotate-6' : 'rotate-6'
+                              }`}
+                              style={{ filter: 'drop-shadow(0 4px 5px rgba(17,17,17,0.22))' }}
+                            />
+                            <span
+                              style={{ backgroundColor: info.accentHex }}
+                              className="mt-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight text-[#111111] px-1.5 py-0.5 border border-[#111111] leading-none truncate max-w-full"
+                            >
                               {info.id === 'blood-orange' ? 'BLOOD O.' : info.id.toUpperCase()}
                             </span>
                           </>
