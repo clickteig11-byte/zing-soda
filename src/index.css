@@ -138,15 +138,122 @@ body {
 }
 
 .can-enter {
-  animation: canPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: canPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Choreographed Page-Load Sequence (~900ms total, non-blocking) */
+@keyframes navGlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-glide-in {
+  animation: navGlideIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+@keyframes heroLineReveal {
+  0% {
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-line-inner {
+  animation: heroLineReveal 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes heroStageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-stage-enter {
+  animation: heroStageEnter 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes heroStickerPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-sticker-pop {
+  animation: heroStickerPop 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes scrollCueFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.scroll-cue-float {
+  animation: scrollCueFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes cityCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.city-card-enter {
+  animation: cityCardEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.97);
+  transform: translate3d(0, 28px, 0) scale(0.975);
   transition:
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -167,16 +274,27 @@ body {
   transition-delay: 180ms;
 }
 
+.reveal-delay-4 {
+  transition-delay: 240ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body,
   .hero-headline-shadow {
     transition: none;
   }
-  .marquee-track {
-    animation: none;
-  }
-  .can-enter {
-    animation: none;
+  .marquee-track,
+  .can-enter,
+  .nav-glide-in,
+  .hero-line-inner,
+  .hero-fade-up,
+  .hero-stage-enter,
+  .hero-sticker-pop,
+  .scroll-cue-float,
+  .city-card-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .reveal-on-scroll {
     opacity: 1;

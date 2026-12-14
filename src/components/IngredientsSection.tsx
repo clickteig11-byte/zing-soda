@@ -21,23 +21,23 @@ export const IngredientsSection: React.FC = () => {
       {/* Editorial Botanical Craft Showcase */}
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-16">
-          <div className="lg:col-span-6">
-            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111] hero-headline-shadow">
+          <div className="lg:col-span-6 reveal-on-scroll">
+            <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111] hero-headline-shadow">
               REAL FRUIT. WILD HERBS. ZERO SHORTCUTS.
             </h2>
             <p
               style={{ color: 'var(--theme-on-primary)' }}
-              className="mt-4 text-base sm:text-lg font-bold max-w-[48ch] transition-colors duration-300"
+              className="mt-4 text-base sm:text-lg font-bold leading-relaxed max-w-[48ch] transition-colors duration-300"
             >
               Every can starts with cold-pressed orchard juice and fresh botanical infusions — steeped at dawn and carbonated crisp so the aroma jumps out when you pop the tab.
             </p>
           </div>
-          <div className="lg:col-span-6 reveal-on-scroll">
-            <div className="rounded-xl overflow-hidden border-[3px] border-[#111111] ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
+          <div className="lg:col-span-6 reveal-on-scroll reveal-delay-1">
+            <div className="group rounded-xl overflow-hidden border-[3px] border-[#111111] ink-shadow-lg bg-[var(--theme-cream)] transition-colors duration-300">
               <img
                 src="/assets/botanical-ingredients.jpg"
                 alt="Fresh sliced Japanese yuzu, ruby blood oranges, ripe peaches, mint, and rosemary on cream limestone"
-                className="w-full aspect-[16/9] object-cover block"
+                className="w-full aspect-[16/9] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
@@ -50,7 +50,7 @@ export const IngredientsSection: React.FC = () => {
               key={item.title}
               className={`reveal-on-scroll ${
                 idx === 0 ? 'reveal-delay-1' : idx === 1 ? 'reveal-delay-2' : 'reveal-delay-3'
-              } bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300`}
+              } bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-lg p-6 sm:p-7 flex flex-col justify-between transition-[transform,background-color] duration-200 ease-out hover:-translate-y-1`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">

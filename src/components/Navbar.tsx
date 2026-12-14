@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onScrollT
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300 ${
+      className={`nav-glide-in fixed top-0 inset-x-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300 ${
         scrolledPastHero
           ? 'bg-[var(--theme-cream)]/85 backdrop-blur-md border-b-[2px] border-[#111111]/15'
           : 'bg-transparent border-b border-transparent'
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onScrollT
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-md px-1"
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-md px-1 transition-transform duration-200 hover:scale-[1.03] active:scale-95"
           aria-label="ZING! Home"
         >
           <ZingLogo textColor={scrolledPastHero ? '#111111' : 'var(--theme-on-primary)'} />
@@ -93,9 +93,16 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart, onScrollT
                 style={{
                   color: scrolledPastHero ? '#111111' : 'var(--theme-on-primary)',
                 }}
-                className="text-[13px] lg:text-sm font-extrabold tracking-wider hover:opacity-75 transition-[opacity,color] duration-150 py-1 px-1"
+                className="group relative text-[13px] lg:text-sm font-extrabold tracking-[0.09em] hover:opacity-85 transition-[opacity,color] duration-150 py-1 px-1"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    backgroundColor: scrolledPastHero ? '#111111' : 'var(--theme-on-primary)',
+                  }}
+                  className="pointer-events-none absolute left-1 right-1 bottom-0 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"
+                />
               </button>
             </li>
           ))}

@@ -35,12 +35,12 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
         className="scroll-mt-24 bg-[var(--theme-accent)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
       >
         <div className="max-w-[1360px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111]">
+              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
                 FIND COLD CANS NEAR YOU
               </h2>
-              <p className="mt-3 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-[46ch]">
+              <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85 max-w-[46ch]">
                 Stocked chilled in independent grocers, corner bodegas, and neighborhood bottle shops.
               </p>
             </div>
@@ -55,7 +55,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCity(c.city)}
-                    className={`px-4 py-2 rounded-none text-xs sm:text-sm font-extrabold border-[2.5px] border-[#111111] ink-shadow-md transition-[transform,background-color,color] duration-150 ${
+                    className={`px-4 py-2 rounded-none text-xs sm:text-sm font-extrabold border-[2.5px] border-[#111111] ink-shadow-md transition-[transform,background-color,color] duration-150 active:translate-y-0 ${
                       active
                         ? 'bg-[#111111] text-[var(--theme-cream)] -translate-y-0.5'
                         : 'bg-[var(--theme-cream)] text-[#111111] hover:-translate-y-0.5'
@@ -68,11 +68,12 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            {cityData.spots.map((spot) => (
+          <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {cityData.spots.map((spot, idx) => (
               <div
-                key={spot.name}
-                className="bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 flex flex-col justify-between gap-4 transition-colors duration-300"
+                key={`${activeCity}-${spot.name}`}
+                style={{ animationDelay: `${idx * 65}ms` }}
+                className="city-card-enter bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md p-6 flex flex-col justify-between gap-4 transition-[transform,background-color] duration-200 ease-out hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -81,7 +82,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                       {spot.neighborhood}
                     </span>
                   </div>
-                  <h3 className="font-display-anton text-2xl sm:text-3xl uppercase text-[#111111]">
+                  <h3 className="font-display-anton text-2xl sm:text-3xl uppercase tracking-[-0.01em] text-[#111111]">
                     {spot.name}
                   </h3>
                   <p className="mt-1 text-sm font-bold text-[#111111]/75 tabular-nums">{spot.address}</p>
@@ -106,12 +107,12 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
         className="scroll-mt-24 bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
       >
         <div className="max-w-[1360px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.94] text-[#111111]">
+              <h2 className="font-display-anton text-5xl sm:text-6xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
                 THE ZING! JOURNAL
               </h2>
-              <p className="mt-3 text-base sm:text-lg font-semibold text-[#111111]/85">
+              <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85">
                 Field notes from citrus orchards, botanical trials, and packaging press runs.
               </p>
             </div>
@@ -123,7 +124,7 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                 key={entry.id}
                 className={`reveal-on-scroll ${
                   idx === 0 ? 'reveal-delay-1' : idx === 1 ? 'reveal-delay-2' : 'reveal-delay-3'
-                } bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md overflow-hidden flex flex-col justify-between transition-colors duration-300`}
+                } group bg-[var(--theme-cream)] rounded-xl border-[3px] border-[#111111] ink-shadow-md overflow-hidden flex flex-col justify-between transition-[transform,background-color] duration-200 ease-out hover:-translate-y-1.5`}
               >
                 <div>
                   {/* Editorial Visual Header */}
@@ -132,11 +133,11 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                       <img
                         src="/assets/botanical-ingredients.jpg"
                         alt="Cold-pressed citrus and fresh botanicals"
-                        className="w-full h-full object-cover block"
+                        className="w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     )}
                     {entry.id === 'loud-fizz' && (
-                      <div className="w-full h-full halftone-cream flex items-center justify-center gap-1 px-4 pt-3">
+                      <div className="w-full h-full halftone-cream flex items-center justify-center gap-1 px-4 pt-3 transition-transform duration-500 ease-out group-hover:scale-105">
                         <img
                           src="/assets/can-yuzu.png"
                           alt="ZING! Yuzu can"
@@ -164,12 +165,12 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                           src="/assets/citrus-splash-layer.png"
                           alt=""
                           aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover scale-125 opacity-90"
+                          className="absolute inset-0 w-full h-full object-cover scale-125 opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.32]"
                         />
                         <img
                           src="/assets/can-yuzu.png"
                           alt="ZING! Yuzu can packaging design"
-                          className="relative z-10 h-[108%] w-auto object-contain rotate-12 translate-y-2"
+                          className="relative z-10 h-[108%] w-auto object-contain rotate-12 translate-y-2 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:rotate-[15deg]"
                           style={{ filter: 'drop-shadow(0 12px 16px rgba(17,17,17,0.32))' }}
                         />
                       </div>
@@ -201,10 +202,10 @@ export const FindUsAndJournal: React.FC<{ onExplorePack: () => void }> = ({ onEx
                   <button
                     type="button"
                     onClick={() => setSelectedArticle(entry)}
-                    className="inline-flex items-center gap-1.5 bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 self-start"
+                    className="group/btn inline-flex items-center gap-1.5 bg-[var(--theme-accent)] hover:bg-[#111111] hover:text-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,color] duration-150 self-start"
                   >
                     <span>READ DISPATCH</span>
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </button>
                 </div>
               </article>

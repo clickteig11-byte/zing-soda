@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { FLAVORS, FlavorId } from '../data/zingData';
 
 interface HeroStageProps {
@@ -98,12 +98,19 @@ export const HeroStage: React.FC<HeroStageProps> = ({
     };
   }, []);
 
+  const handleScrollCue = () => {
+    const el = document.getElementById('flavors');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <section
       id="top"
       ref={stageRef}
       style={{ backgroundColor: 'var(--theme-primary)' }}
-      className="relative min-h-[100svh] w-full overflow-hidden transition-[background-color] duration-300 flex items-center pt-20 pb-6 sm:pt-28 sm:pb-12 lg:pt-24 lg:pb-8 border-b-[3px] border-[#111111]"
+      className="relative min-h-[100svh] w-full overflow-hidden transition-[background-color] duration-300 flex items-center pt-20 pb-16 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-14 border-b-[3px] border-[#111111]"
     >
       {/* Sweeping Cream Wave Right 45% Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -129,14 +136,26 @@ export const HeroStage: React.FC<HeroStageProps> = ({
         {/* Left 55%: Stacked Display Copy + Interactive Flavor Switcher */}
         <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start relative z-20">
           <h1 className="font-display-anton uppercase text-[#111111] hero-headline-shadow text-[clamp(4.4rem,9.8vw,10.5rem)] leading-[0.87] tracking-[-0.015em] select-none">
-            <span className="block">CRISP.</span>
-            <span className="block">LOUD.</span>
-            <span className="block">CITRUS.</span>
+            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+              <span className="hero-line-inner block" style={{ animationDelay: '60ms' }}>
+                CRISP.
+              </span>
+            </span>
+            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+              <span className="hero-line-inner block" style={{ animationDelay: '140ms' }}>
+                LOUD.
+              </span>
+            </span>
+            <span className="block overflow-hidden pr-3 pb-1.5 -mr-3 -mb-1.5">
+              <span className="hero-line-inner block" style={{ animationDelay: '220ms' }}>
+                CITRUS.
+              </span>
+            </span>
           </h1>
 
           <p
-            style={{ color: 'var(--theme-on-primary)' }}
-            className="mt-3 sm:mt-6 font-bold text-sm sm:text-xl leading-snug max-w-[38ch] transition-colors duration-300"
+            style={{ color: 'var(--theme-on-primary)', animationDelay: '300ms' }}
+            className="hero-fade-up mt-3 sm:mt-6 font-bold text-sm sm:text-xl leading-snug max-w-[38ch] transition-colors duration-300"
           >
             Botanical sparkling soda made with real cold-pressed citrus, wild herbs &amp; loud fizz. Zero junk.
           </p>
@@ -147,7 +166,7 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             aria-label="Choose active soda flavor"
             className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3"
           >
-            {FLAVORS.map((item) => {
+            {FLAVORS.map((item, idx) => {
               const isSelected = item.id === activeFlavor;
               return (
                 <button
@@ -158,8 +177,9 @@ export const HeroStage: React.FC<HeroStageProps> = ({
                   onClick={() => onSelectFlavor(item.id)}
                   style={{
                     backgroundColor: isSelected ? item.accentHex : item.cardBgHex,
+                    animationDelay: `${360 + idx * 60}ms`,
                   }}
-                  className={`relative font-extrabold text-xs sm:text-sm tracking-wide px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full ink-border transition-[transform,background-color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] text-[#111111] ${
+                  className={`hero-fade-up relative font-extrabold text-xs sm:text-sm tracking-wide px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full ink-border transition-[transform,background-color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] text-[#111111] active:translate-y-0 ${
                     isSelected
                       ? 'ink-shadow-md -translate-y-1'
                       : 'ink-shadow-sm hover:-translate-y-0.5'
@@ -182,31 +202,44 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             <button
               type="button"
               onClick={onExplorePack}
-              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-xs sm:text-base tracking-wide px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
+              style={{ animationDelay: '540ms' }}
+              className="hero-fade-up group inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:bg-[var(--theme-accent-hover)] text-[#111111] font-extrabold text-xs sm:text-base tracking-wide px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
             >
               <span>EXPLORE THE PACK</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.75]" />
+              <ArrowRight className="w-4 h-4 stroke-[2.75] transition-transform duration-200 group-hover:translate-x-1" />
             </button>
 
-            <div className="bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-[13px] tracking-wider px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tabular-nums transition-colors duration-300">
+            <div
+              style={{ animationDelay: '610ms' }}
+              className="hero-fade-up bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-[13px] tracking-wider px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md tabular-nums transition-colors duration-300"
+            >
               {flavor.calories} CALORIES • NO ADDED SUGAR
             </div>
           </div>
         </div>
 
         {/* Right 45%: Layered 2.5D Product Parallax Stage */}
-        <div className="lg:col-span-6 xl:col-span-6 relative h-[320px] sm:h-[520px] lg:h-[680px] flex items-center justify-center">
+        <div className="lg:col-span-6 xl:col-span-6 relative h-[300px] sm:h-[500px] lg:h-[660px] flex items-center justify-center">
           {/* Layer 1: Comic Sparkles & Pop Stickers */}
           <div
             ref={badgeLayerRef}
             className="pointer-events-none absolute inset-0 z-30 will-change-transform"
             aria-hidden="true"
           >
-            <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 absolute top-[6%] sm:top-[10%] left-[12%] sm:left-[16%] rotate-12" />
-            <SparkleIcon className="w-4 h-4 sm:w-5 sm:h-5 absolute bottom-[16%] sm:bottom-[20%] left-[4%] -rotate-12" />
-            <SparkleIcon className="w-5 h-5 sm:w-6 sm:h-6 absolute bottom-[12%] sm:bottom-[16%] right-[4%] rotate-6" />
+            <div className="hero-sticker-pop absolute top-[6%] sm:top-[10%] left-[12%] sm:left-[16%]" style={{ animationDelay: '460ms' }}>
+              <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 rotate-12" />
+            </div>
+            <div className="hero-sticker-pop absolute bottom-[16%] sm:bottom-[20%] left-[4%]" style={{ animationDelay: '520ms' }}>
+              <SparkleIcon className="w-4 h-4 sm:w-5 sm:h-5 -rotate-12" />
+            </div>
+            <div className="hero-sticker-pop absolute bottom-[12%] sm:bottom-[16%] right-[4%]" style={{ animationDelay: '580ms' }}>
+              <SparkleIcon className="w-5 h-5 sm:w-6 sm:h-6 rotate-6" />
+            </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 absolute bottom-[10%] left-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300">
+            <div
+              style={{ animationDelay: '540ms' }}
+              className="hero-sticker-pop hidden sm:flex items-center gap-1.5 absolute bottom-[10%] left-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3.5 py-2 ink-shadow-md -rotate-3 transition-colors duration-300"
+            >
               <span className="text-[11px] font-black leading-tight uppercase tracking-tight text-[#111111]">
                 100% REAL
                 <br />
@@ -214,7 +247,10 @@ export const HeroStage: React.FC<HeroStageProps> = ({
               </span>
             </div>
 
-            <div className="absolute top-[40%] sm:top-[50%] right-[0%] sm:right-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3 sm:px-3.5 py-1 sm:py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300">
+            <div
+              style={{ animationDelay: '620ms' }}
+              className="hero-sticker-pop absolute top-[40%] sm:top-[50%] right-[0%] sm:right-[2%] bg-[var(--theme-cream)] border-[2.5px] border-[#111111] rounded-none px-3 sm:px-3.5 py-1 sm:py-1.5 ink-shadow-md -rotate-6 transition-colors duration-300"
+            >
               <span className="font-display-anton text-base sm:text-xl tracking-wide text-[#111111]">
                 FIZZY!
               </span>
@@ -226,19 +262,24 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={splashRef}
             className="pointer-events-none absolute -top-[18%] sm:-top-[22%] -bottom-[24%] sm:-bottom-[32%] -left-[16%] sm:-left-[20%] -right-[28%] sm:-right-[45%] z-10 flex items-center justify-center will-change-transform"
           >
-            <img
-              src="/assets/citrus-splash-layer.png"
-              alt=""
-              aria-hidden="true"
-              className="w-full h-full object-contain select-none scale-[1.35]"
-              style={{
-                filter: 'drop-shadow(0 12px 24px rgba(var(--theme-halftone-rgb), 0.22))',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
-                maskImage:
-                  'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
-              }}
-            />
+            <div
+              className="hero-stage-enter w-full h-full flex items-center justify-center"
+              style={{ animationDelay: '140ms' }}
+            >
+              <img
+                src="/assets/citrus-splash-layer.png"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-contain select-none scale-[1.35]"
+                style={{
+                  filter: 'drop-shadow(0 12px 24px rgba(var(--theme-halftone-rgb), 0.22))',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
+                  maskImage:
+                    'radial-gradient(ellipse 84% 84% at 50% 50%, black 52%, transparent 96%)',
+                }}
+              />
+            </div>
           </div>
 
           {/* Layer 3: Active Frosted ZING! Soda Can (0.75x parallax + 3D tilt) */}
@@ -247,18 +288,37 @@ export const HeroStage: React.FC<HeroStageProps> = ({
             ref={canRef}
             className="relative z-20 w-[84%] sm:w-[82%] max-w-[310px] sm:max-w-[490px] lg:max-w-[580px] aspect-[3/4] flex items-center justify-center will-change-transform"
           >
-            <img
-              id="hero-can-img"
-              key={`${flavor.id}-${animKey}`}
-              src={flavor.image}
-              alt={`Frosted ZING! ${flavor.name} 12oz soda can`}
-              className={`${animKey > 0 ? 'can-enter ' : ''}w-full h-full object-contain select-none`}
-              style={{
-                filter: 'drop-shadow(0 28px 34px rgba(17, 17, 17, 0.28))',
-              }}
-            />
+            <div
+              className="hero-stage-enter w-full h-full flex items-center justify-center"
+              style={{ animationDelay: '200ms' }}
+            >
+              <img
+                id="hero-can-img"
+                key={`${flavor.id}-${animKey}`}
+                src={flavor.image}
+                alt={`Frosted ZING! ${flavor.name} 12oz soda can`}
+                className={`${animKey > 0 ? 'can-enter ' : ''}w-full h-full object-contain select-none`}
+                style={{
+                  filter: 'drop-shadow(0 28px 34px rgba(17, 17, 17, 0.28))',
+                }}
+              />
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Choreographed Scroll Cue */}
+      <div className="absolute bottom-4 sm:bottom-5 inset-x-0 z-30 flex justify-center pointer-events-none">
+        <button
+          type="button"
+          onClick={handleScrollCue}
+          style={{ animationDelay: '680ms' }}
+          aria-label="Scroll down to flavors"
+          className="hero-fade-up pointer-events-auto group inline-flex items-center gap-2 bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] text-[#111111] font-extrabold text-[11px] sm:text-xs tracking-[0.14em] uppercase px-4 py-1.5 rounded-full border-[2px] border-[#111111] ink-shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
+        >
+          <span>SCROLL TO EXPLORE</span>
+          <ArrowDown className="w-3.5 h-3.5 stroke-[2.75] scroll-cue-float" aria-hidden="true" />
+        </button>
       </div>
     </section>
   );

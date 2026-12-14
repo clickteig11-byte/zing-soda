@@ -38,12 +38,12 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
       className="scroll-mt-24 bg-[var(--theme-cream)] py-16 sm:py-24 px-5 sm:px-8 lg:px-10 border-b-[3px] border-[#111111] transition-colors duration-300"
     >
       <div className="max-w-[1360px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.94] text-[#111111]">
+            <h2 className="font-display-anton text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.92] tracking-[-0.015em] text-[#111111]">
               COLD-PRESSED FLAVOR LINEUP
             </h2>
-            <p className="mt-3 text-base sm:text-lg font-semibold text-[#111111]/85 max-w-[54ch]">
+            <p className="mt-3.5 text-base sm:text-lg font-semibold leading-relaxed text-[#111111]/85 max-w-[54ch]">
               Three sharp citrus blends pressed whole with botanical herbs. Click any flavor card to preview its world, or mix a custom 12-pack below.
             </p>
           </div>
@@ -62,7 +62,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                 key={flavor.id}
                 onClick={() => onSelectFlavor(flavor.id)}
                 style={{ backgroundColor: flavor.cardBgHex }}
-                className={`reveal-on-scroll ${delayClass} rounded-xl border-[3px] border-[#111111] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 hover:-translate-y-1 ${
+                className={`reveal-on-scroll ${delayClass} group rounded-xl border-[3px] border-[#111111] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1.5 ${
                   isActive ? 'ink-shadow-lg -translate-y-1' : 'ink-shadow-md'
                 }`}
               >
@@ -78,7 +78,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       style={{
                         backgroundColor: isActive ? flavor.accentHex : 'var(--theme-cream)',
                       }}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md text-[#111111] transition-[background-color,transform] duration-150 hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-none border-[2.5px] border-[#111111] ink-shadow-md text-[#111111] transition-[background-color,transform] duration-150 hover:-translate-y-0.5 active:translate-y-0"
                     >
                       {isActive && <Sparkles className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />}
                       <span>{isActive ? `${flavor.pillLabel} ACTIVE` : flavor.pillLabel}</span>
@@ -93,7 +93,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                   </div>
 
                   <div>
-                    <h3 className="font-display-anton text-3xl sm:text-4xl uppercase text-[#111111] leading-none">
+                    <h3 className="font-display-anton text-3xl sm:text-4xl uppercase tracking-[-0.01em] text-[#111111] leading-none">
                       {flavor.name}
                     </h3>
                     <p className="mt-1.5 text-sm font-bold text-[#111111]/85">{flavor.tagline}</p>
@@ -104,14 +104,14 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                     className="my-6 h-56 sm:h-64 flex items-center justify-center relative"
                   >
                     <div
-                      className="absolute w-44 h-44 rounded-lg border-2 border-dashed border-[#111111]/30 rotate-6"
+                      className="absolute w-44 h-44 rounded-lg border-2 border-dashed border-[#111111]/30 rotate-6 transition-transform duration-300 group-hover:rotate-12"
                       aria-hidden="true"
                     />
                     <img
                       data-flavor-dock-img={flavor.id}
                       src={flavor.image}
                       alt={`ZING! ${flavor.name} can`}
-                      className="relative z-10 h-full w-auto object-contain transition-transform duration-200 hover:scale-105"
+                      className="relative z-10 h-full w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-2"
                       style={{ filter: 'drop-shadow(0 16px 20px rgba(17,17,17,0.22))' }}
                     />
                   </div>
@@ -136,7 +136,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       onChangeCount(flavor.id, 1);
                     }}
                     disabled={totalCans >= 12}
-                    className="flex-1 bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-60 disabled:hover:bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150"
+                    className="flex-1 bg-[var(--theme-cream)] hover:bg-[var(--theme-accent)] disabled:opacity-60 disabled:hover:bg-[var(--theme-cream)] text-[#111111] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color] duration-150"
                   >
                     + ADD TO MIXER
                   </button>
@@ -146,7 +146,7 @@ export const PackBuilder: React.FC<PackBuilderProps> = ({
                       e.stopPropagation();
                       onQuickAddFlavorPack(flavor.id);
                     }}
-                    className="bg-[#111111] hover:bg-[var(--theme-primary)] text-[var(--theme-cream)] hover:text-[var(--theme-on-primary)] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md transition-colors duration-150 whitespace-nowrap tabular-nums"
+                    className="bg-[#111111] hover:bg-[var(--theme-primary)] text-[var(--theme-cream)] hover:text-[var(--theme-on-primary)] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-lg border-[2.5px] border-[#111111] ink-shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,color] duration-150 whitespace-nowrap tabular-nums"
                   >
                     12-PACK ${flavor.packPrice}
                   </button>
